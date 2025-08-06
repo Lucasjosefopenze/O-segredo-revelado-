@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O Segredo do Aviator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      .background-container {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: url('https://i.postimg.cc/C58Qvbgy/Picsart-25-01-17-18-43-51-479.jpg');
+        background-size: cover;
+        background-position: center;
+        filter: blur(5px) brightness(0.5);
+      }
+
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeSlide 1s ease-out forwards;
+      }
+
+      @keyframes glow {
+        0%, 100% {
+          box-shadow: 0 0 8px 2px rgba(59,130,246, 0.7), 0 0 20px 6px rgba(59,130,246, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 12px 4px rgba(59,130,246, 1), 0 0 30px 10px rgba(59,130,246, 0.7);
+        }
+      }
+
+      .glow-effect {
+        animation: glow 2.5s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="text-white flex items-center justify-center min-h-screen relative overflow-hidden">
+    
+    <!-- Fundo com desfoque -->
+    <div class="background-container"></div>
+
+    <!-- Conteúdo -->
+    <div class="fade-in-up backdrop-blur-md bg-black/70 p-8 rounded-xl max-w-xl text-center shadow-2xl z-10">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-red-500 mb-4 drop-shadow-lg">
+        O Segredo do Aviator
+      </h1>
+      <p class="text-lg md:text-xl text-gray-200 mb-4">
+        Aprenda a ler o gráfico e descubra a estratégia que está mudando o jogo.  
+        <strong>Exclusivo para membros do grupo!</strong>
+      </p>
+
+      <div class="text-xl font-semibold text-yellow-300 mb-6">
+        ⚠️ Grupo fecha em <span id="countdown" class="font-mono">--:--</span>
+      </div>
+
+      <a
+        href="https://abre.ai/grupo-secreto-de-membros"
+        class="bg-gradient-to-r from-blue-800 to-blue-600 hover:from-blue-700 hover:to-blue-500 text-white font-bold py-3 px-8 shadow-lg transition-transform duration-300 transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-blue-400 focus:ring-opacity-50 glow-effect inline-block"
+        target="_blank"
+      >
+        Entrar no Grupo Secreto
+      </a>
+    </div>
+
+    <script>
+      const countdownTarget = new Date().getTime() + 30 * 60 * 1000;
+      const countdownEl = document.getElementById('countdown');
+
+      const updateCountdown = () => {
+        const now = new Date().getTime();
+        const distance = countdownTarget - now;
+
+        if (distance < 0) {
+          countdownEl.innerHTML = "00:00";
+          return;
+        }
+
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      };
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>
